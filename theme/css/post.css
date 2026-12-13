@@ -1,0 +1,32 @@
+/* A single post or page: title, date, tags, links to the next and previous post. */
+.post-header { margin-bottom: 2rem; }
+.post-meta {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  font: 0.85rem/1.4 var(--font-ui);
+}
+.post-header h1, .not-found h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 2.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.post-cover { display: block; width: 100%; margin: 0 0 2.25rem; border-radius: 6px; }
+.post-tags { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin: 2.5rem 0 0; padding: 0; list-style: none; font: 0.9rem var(--font-ui); }
+.post-tags a { color: var(--muted); text-decoration: none; }
+.post-tags a:hover { color: var(--accent); }
+.post-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+.post-nav a { color: var(--text); text-decoration: none; line-height: 1.35; }
+.post-nav a:hover { color: var(--accent); }
+.post-nav small { display: block; margin-bottom: 0.25rem; color: var(--muted); font: 0.8rem var(--font-ui); }
+.post-nav .older { grid-column: 2; text-align: right; }
+
+.not-found { text-align: center; padding: 3rem 0; }

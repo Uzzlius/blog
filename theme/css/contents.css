@@ -1,0 +1,84 @@
+/* Contents: the post's ## headings. On wide screens a list at the side; on smaller screens a
+   slim bar under the title that stays at the top while you read, shows the current section,
+   and opens the full list when tapped. */
+.post { position: relative; }
+
+.toc-title {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  font: 600 0.75rem/1.4 var(--font-ui);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.toc ol { margin: 0; padding: 0; list-style: none; }
+.toc a {
+  display: block;
+  color: var(--muted);
+  text-decoration: none;
+}
+.toc a:hover { color: var(--text); }
+.toc a[aria-current] { color: var(--text); border-left-color: var(--accent); }
+
+/* Wide screens: in the left margin, next to the text */
+@media (width >= 78rem) {
+  .toc:not([hidden]) {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: calc(100% + 4rem);
+    width: 13rem;
+  }
+  .toc nav {
+    position: sticky;
+    top: 2.5rem;
+    max-height: calc(100vh - 5rem);
+    overflow-y: auto;
+    font: 0.85rem/1.4 var(--font-ui);
+  }
+  .toc ol { border-left: 1px solid var(--rule); }
+  .toc a { margin-left: -1px; padding: 0.3rem 0 0.3rem 0.9rem; border-left: 2px solid transparent; }
+  .toc-toggle { display: none; }
+  /* Picking a heading puts it 30% down the window, where the list also switches sections */
+  .content h1, .content h2 { scroll-margin-top: 30vh; }
+}
+
+/* Smaller screens: a bar that sticks to the top of the screen while you read the post */
+@media (width < 78rem) {
+  .toc:not([hidden]) {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    margin: -0.5rem 0 1.5rem;
+    padding: 0.5rem 0;
+    background: var(--background);
+    font: 0.9rem/1.4 var(--font-ui);
+  }
+  .toc nav {
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--rule) 45%, var(--background));
+  }
+  .toc-title { display: none; }
+  .toc-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.65rem 0.9rem;
+    border: 0;
+    background: none;
+    color: var(--text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .toc-toggle-label { flex: none; color: var(--muted); font-weight: 600; }
+  .toc-toggle-current { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .toc-toggle-current:not(:empty)::before { content: "·"; margin-right: 0.5rem; color: var(--muted); }
+  .toc-chevron { flex: none; width: 1.1rem; height: 1.1rem; color: var(--muted); transition: rotate 0.2s; }
+  .toc-toggle[aria-expanded="true"] .toc-chevron { rotate: 180deg; }
+  .toc ol { max-height: 55vh; overflow-y: auto; padding: 0 0.9rem 0.6rem; }
+  .toc-toggle[aria-expanded="false"] + ol { display: none; }
+  .toc a { padding: 0.45rem 0 0.45rem 0.75rem; border-left: 2px solid var(--rule); }
+  /* Jumping to a heading leaves room for the bar above it */
+  .content h1, .content h2 { scroll-margin-top: 4.5rem; }
+}

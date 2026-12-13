@@ -1,0 +1,12 @@
+{
+  "title": "Julius Grupp",
+  "description": "Things I want to write down.",
+  "intro": "Hi! Welcome to my random thoughts and ideas. Feel free to take a look around.",
+  "author": "Julius Grupp",
+  "icon": "images/icon.svg",
+  "language": "en",
+  "search": true,
+  "links": [
+    "https://github.com/uzzlius"
+  ]
+}

@@ -1,0 +1,30 @@
+---
+# The RSS feed: the 20 newest posts, for feed reader apps.
+permalink: /feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>{{ blog.title }}</title>
+    <link>{{ '/' | fullUrl }}</link>
+    <description>{{ blog.description }}</description>
+    <language>{{ blog.language }}</language>
+    <atom:link href="{{ '/feed.xml' | fullUrl }}" rel="self" type="application/rss+xml"/>
+    <lastBuildDate>{{ collections.posts | getNewestCollectionItemDate | dateToRfc822 }}</lastBuildDate>
+    {%- for post in collections.posts | head(20) %}
+    {%- set postUrl = post.url | fullUrl %}
+    <item>
+      <title>{{ post.data.title }}</title>
+      <link>{{ postUrl }}</link>
+      <guid isPermaLink="true">{{ postUrl }}</guid>
+      <pubDate>{{ post.date | dateToRfc822 }}</pubDate>
+      <description>{{ post.content | excerpt(post.data.description) }}</description>
+      <content:encoded><![CDATA[{{ post.content | absoluteLinks | safe }}]]></content:encoded>
+      {%- for name in post.data.tags | tagNames %}
+      <category>{{ name }}</category>
+      {%- endfor %}
+    </item>
+    {%- endfor %}
+  </channel>
+</rss>

@@ -1,0 +1,15 @@
+{#- One entry in the list of posts on the home page: title and date, the preview, then one quiet
+    line with reading time and tags. Expects `post`; set `showYear` when there's no year heading above. -#}
+{%- set itemTags = post.data.tags | tagLinks -%}
+{%- set teaserText = post.content | teaser -%}
+<li class="post-item">
+  <div class="post-item-head">
+    <a class="post-item-title" href="{{ post.url }}">{% if post.data.pinned %}{% include "partials/pin.njk" %}{% endif %}{{ post.data.title }}</a>
+    <time datetime="{{ post.date | isoDate }}" title="{{ post.date | longDate }}">{{ post.date | shortDate(showYear) }}</time>
+  </div>
+  {% if teaserText %}<p class="post-teaser">{{ teaserText }}</p>{% endif %}
+  <div class="post-item-meta">
+    <span>{{ post.content | readingTime }} min read</span>
+    {% if itemTags.length %}<ul class="post-item-tags">{% for t in itemTags %}<li><a href="{{ t.url }}" data-tag="{{ t.name }}">#{{ t.name }}</a></li>{% endfor %}</ul>{% endif %}
+  </div>
+</li>

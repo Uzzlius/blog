@@ -1,0 +1,26 @@
+/* Base: page background, text, links, and a few helpers. */
+/* The soft fill of round buttons, chips and the search field, mixed from the colors in settings.css */
+:root { --tint: color-mix(in srgb, var(--rule) 60%, var(--background)); }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font: 1.125rem/1.7 var(--font-text);
+  text-rendering: optimizeLegibility;
+}
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.icon { width: 1.25rem; height: 1.25rem; vertical-align: middle; }
+
+/* Pages never shift sideways between short and long pages, and pictures never overflow. */
+html { scrollbar-gutter: stable; }
+img, video { max-width: 100%; height: auto; }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  /* Going from page to page softly crossfades instead of flashing (Chrome, Edge, Safari 18.2+). */
+  @view-transition { navigation: auto; }
+}

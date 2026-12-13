@@ -1,0 +1,52 @@
+/* The frame around every page: header, main area, footer. */
+.site-header, .site-main, .site-footer {
+  width: min(100% - 2.5rem, var(--width));
+  margin-inline: auto;
+}
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  padding: 2.25rem 0 1.25rem;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+}
+.site-title {
+  margin-right: auto;
+  color: var(--text);
+  font: 700 1.25rem/1.2 var(--font-text);
+  text-decoration: none;
+}
+.site-nav { display: flex; gap: 1.1rem; }
+.site-nav a { color: var(--muted); text-decoration: none; }
+.site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--text); }
+.site-main { padding: 2.75rem 0 3.5rem; }
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 0 3rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font: 0.85rem/1.5 var(--font-ui);
+}
+.site-footer p { margin: 0; }
+.site-footer a { color: inherit; }
+.links { display: flex; gap: 0.9rem; }
+.links a { color: var(--muted); }
+.links a:hover { color: var(--accent); }
+
+/* The smallest phones: a bit tighter, so title, menu and search icon fit on one row */
+@media (max-width: 24rem) {
+  .site-header { column-gap: 0.6rem; }
+  .site-nav { gap: 0.75rem; }
+  .site-title { font-size: 1.1rem; }
+}
+
+@media (max-width: 34rem) {
+  .site-main { padding-top: 1.75rem; }
+}

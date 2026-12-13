@@ -1,0 +1,37 @@
+{#- Everything in <head>: title, link previews for social media, styles and scripts. -#}
+{%- set fullTitle = pageTitle or blog.title -%}
+{%- set summary = metaDescription or blog.description -%}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{{ fullTitle }}</title>
+  {% if summary %}<meta name="description" content="{{ summary }}">{% endif %}
+  {% if noindex %}<meta name="robots" content="noindex">{% else %}<link rel="canonical" href="{{ page.url | fullUrl }}">{% endif %}
+  <meta property="og:type" content="{{ ogType or 'website' }}">
+  <meta property="og:site_name" content="{{ blog.title }}">
+  <meta property="og:title" content="{{ fullTitle }}">
+  {% if summary %}<meta property="og:description" content="{{ summary }}">{% endif %}
+  {% if not noindex %}<meta property="og:url" content="{{ page.url | fullUrl }}">{% endif %}
+  {% if image %}<meta property="og:image" content="{{ image | fullUrl }}">{% endif %}
+  {% if published %}<meta property="article:published_time" content="{{ published }}">{% endif %}
+  <meta name="twitter:card" content="{{ 'summary_large_image' if image else 'summary' }}">
+  {% if blog.author %}<meta name="author" content="{{ blog.author }}">{% endif %}
+  <link rel="alternate" type="application/rss+xml" title="{{ blog.title }}" href="{{ '/feed.xml' | fullUrl }}">
+  {% if blog.icon %}<link rel="icon" href="{{ blog.icon | faviconHref }}">{% endif %}
+  <link rel="stylesheet" href="/assets/style.css">
+  {%- if hasSearch %}
+  {#- With a filter in the address, the list stays hidden until it is filtered (no flash). -#}
+  <script>if (/[?&](q|tag|year)=/.test(location.search)) document.documentElement.classList.add('is-filtering');</script>
+  <script src="/assets/js/search.js" defer></script>
+  {%- endif %}
+  {%- if hasBackButton %}
+  {#- The back button only shows when the previous page was on this blog (in this tab). -#}
+  <script>try { if (history.length > 1 && new URL(document.referrer).origin === location.origin) document.documentElement.classList.add('has-back'); } catch {}</script>
+  <script src="/assets/js/back.js" defer></script>
+  {%- endif %}
+  {%- if postHeadings.length > 1 %}
+  <script src="/assets/js/contents.js" defer></script>
+  {%- endif %}
+  {%- if kind == "post" and 'class="footnote-ref"' in content %}
+  <script src="/assets/js/sidenotes.js" defer></script>
+  {%- endif %}

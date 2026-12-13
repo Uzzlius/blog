@@ -1,0 +1,17 @@
+{#- A page like About. Used for everything in pages/ (see pages/pages.11tydata.js). -#}
+{% extends "layouts/base.njk" %}
+{% set pageTitle = title + " · " + blog.title %}
+{% set metaDescription = content | plainText(160) %}
+{% set image = cover | assetPath %}
+
+{% block main %}
+<article class="post">
+  <header class="post-header">
+    <h1>{{ title }}</h1>
+  </header>
+  {% if cover %}<img class="post-cover" src="{{ cover | assetPath }}" alt="{{ cover_alt }}">{% endif %}
+  <div class="content">
+    {{ content | safe }}
+  </div>
+</article>
+{% endblock %}

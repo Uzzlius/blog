@@ -1,0 +1,15 @@
+---
+permalink: /404.html
+kind: not-found
+noindex: true
+eleventyExcludeFromCollections: true
+---
+{% extends "layouts/base.njk" %}
+{% set pageTitle = "Page not found · " + blog.title %}
+
+{% block main %}
+<section class="not-found">
+  <h1>Page not found</h1>
+  <p>This page doesn't exist (anymore).{% if blog.search %} <button class="link-button" type="button" data-open-search>Search the blog</button>, or go back{% else %} Go back{% endif %} to the <a href="/">home page</a>.</p>
+</section>
+{% endblock %}

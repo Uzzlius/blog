@@ -1,0 +1,201 @@
+/* Search: a round magnifier in the header (on posts and pages a back button of the same shape)
+   opens a panel at the top with a search field, topics and years. Also the status line above
+   a filtered list. */
+
+.header-button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--tint);
+  color: var(--muted);
+  cursor: pointer;
+}
+.header-button:hover { background: var(--rule); color: var(--text); }
+.back-button { display: none; }
+.has-back .back-button { display: grid; }
+.back-button svg { margin-left: -0.1rem; } /* the chevron looks centred */
+.header-button svg { width: 1.05rem; height: 1.05rem; }
+/* How many filters are on (home page) */
+.search-badge {
+  position: absolute;
+  top: -0.2rem;
+  right: -0.3rem;
+  min-width: 1.1rem;
+  padding: 0.05rem 0.3rem;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--background);
+  font: 600 0.7rem/1.4 var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+/* The panel */
+.search-dialog {
+  inset: 0 0 auto;
+  width: 100%;
+  max-width: none;
+  max-height: min(85vh, 44rem);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  background: var(--background);
+  color: var(--text);
+  /* The soft shadow, plus a huge spread that dims the page around the panel. Being part of the
+     panel, the dimming fades with it and never lies under it, so the area the panel covers goes
+     straight from page to panel without getting darker in between. */
+  box-shadow: 0 18px 48px rgb(0 0 0 / 0.18), 0 0 0 100vmax rgb(0 0 0 / 0.3);
+  overflow-y: auto;
+}
+.search-dialog::backdrop { background: none; }
+/* Opening and closing dissolve, the same soft crossfade as going from page to page (0.25s).
+   search.js adds .is-closing and waits for the fade before it really closes the panel. */
+@media (prefers-reduced-motion: no-preference) {
+  .search-dialog[open] { animation: search-fade-in 0.25s ease both; }
+  .search-dialog.is-closing { animation: search-fade-out 0.25s ease both; }
+  .search-dialog { will-change: opacity; }
+}
+@keyframes search-fade-in { from { opacity: 0; } }
+@keyframes search-fade-out { to { opacity: 0; } }
+
+/* Same width as the page, and the search row is centred on the header's row, so the close
+   button sits exactly where the magnifier was. */
+.search-panel {
+  width: min(100% - 2.5rem, var(--width));
+  margin-inline: auto;
+  padding: calc(2.25rem + 1.125rem - 1.375rem) 0 1.25rem; /* header padding + half the button − half the field */
+  font-family: var(--font-ui);
+}
+
+/* Search field with the magnifier inside and the close button next to it */
+.search-form { position: relative; display: flex; align-items: center; gap: 1rem; }
+.search-form-icon {
+  position: absolute;
+  left: 0.85rem;
+  width: 1.05rem;
+  height: 1.05rem;
+  color: var(--muted);
+  pointer-events: none;
+}
+.search-input {
+  flex: 1;
+  min-width: 0;
+  height: 2.75rem;
+  margin: 0;
+  padding: 0 0.9rem 0 2.5rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--text);
+  font: 1rem/1.3 var(--font-ui); /* 16px, so iPhones don't zoom in */
+  -webkit-appearance: none;
+  appearance: none;
+}
+.search-input:focus { border-color: var(--accent); background: var(--background); outline: none; }
+.search-input::placeholder { color: var(--muted); opacity: 1; }
+/* The close button is a .header-button too, so it matches the magnifier it covers */
+.search-close { flex: none; }
+
+/* Topics and years */
+.filter-label {
+  margin: 1.4rem 0 0.6rem;
+  color: var(--muted);
+  font: 600 0.75rem/1.4 var(--font-ui);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.filter-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.filter-chip {
+  padding: 0.5rem 0.85rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--text);
+  font: 0.85rem/1 var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.filter-chip:hover { background: var(--rule); }
+.filter-chip[aria-pressed="true"] { background: var(--text); color: var(--background); }
+.chip-count { margin-left: 0.15em; color: var(--muted); }
+.filter-chip[aria-pressed="true"] .chip-count { color: inherit; opacity: 0.65; }
+
+.search-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+.search-clear {
+  padding: 0.5rem 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 0.9rem var(--font-ui);
+  cursor: pointer;
+}
+.search-clear:hover { color: var(--text); text-decoration: underline; }
+.search-apply {
+  padding: 0.65rem 1.2rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--background);
+  font: 600 0.9rem/1 var(--font-ui);
+  cursor: pointer;
+}
+.search-apply:hover { background: var(--accent); }
+
+/* "3 posts about #cooking from 2026 matching “bread” · Show all posts" above the list */
+.filter-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  margin: 0 0 0.5rem;
+  color: var(--muted);
+  font: 0.9rem/1.4 var(--font-ui);
+}
+.filter-clear, .link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+/* While a filter from the address is applied, the list stays hidden (at most a second). */
+.is-filtering .site-main { visibility: hidden; animation: search-reveal 0s 1s forwards; }
+@keyframes search-reveal { to { visibility: visible; } }
+
+/* "+ 12 more" at the end of the second row of topics */
+.filter-chip.is-tucked { display: none; }
+.filter-more {
+  display: inline-block;
+  padding: 0.5rem 0.4rem;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: 600 0.85rem/1 var(--font-ui);
+  cursor: pointer;
+}
+.filter-more:hover { text-decoration: underline; }
+
+@media (max-width: 34rem) {
+  .filter-label { margin-top: 1.1rem; }
+  .filter-chips { gap: 0.4rem; }
+  .filter-chip { padding: 0.45rem 0.75rem; }
+  .search-foot { margin-top: 1.1rem; padding-top: 0.75rem; }
+}

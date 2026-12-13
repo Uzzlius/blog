@@ -1,0 +1,52 @@
+{#- One blog post. Used for everything in posts/ (see posts/posts.11tydata.js). -#}
+{% extends "layouts/base.njk" %}
+{% set pageTitle = title + " · " + blog.title %}
+{% set metaDescription = content | excerpt(description) %}
+{% set ogType = "article" %}
+{% set image = cover | assetPath %}
+{% set published = page.date | isoDate %}
+{% set newer = collections.posts | getPreviousCollectionItem(page) %}
+{% set older = collections.posts | getNextCollectionItem(page) %}
+{% set postHeadings = content | headings %}
+
+{% block main %}
+<article class="post">
+  <header class="post-header">
+    <p class="post-meta"><time datetime="{{ page.date | isoDate }}">{{ page.date | longDate }}</time> · {{ content | readingTime }} min read</p>
+    <h1>{{ title }}</h1>
+  </header>
+  {#- From two ## headings on: a sidebar on wide screens, a bar that opens the list on smaller
+      ones. theme/js/contents.js shows it and marks the section you're reading. -#}
+  {% if postHeadings.length > 1 %}
+  <aside class="toc" hidden>
+    <nav aria-label="Contents">
+      <p class="toc-title">Contents</p>
+      <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list">
+        <span class="toc-toggle-label">Contents</span>
+        <span class="toc-toggle-current"></span>
+        <svg class="toc-chevron" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <ol id="toc-list">
+        {%- for heading in postHeadings %}
+        <li><a href="#{{ heading.id }}">{{ heading.text }}</a></li>
+        {%- endfor %}
+      </ol>
+    </nav>
+  </aside>
+  {% endif %}
+  {% if cover %}<img class="post-cover" src="{{ cover | assetPath }}" alt="{{ cover_alt }}">{% endif %}
+  <div class="content">
+    {{ content | safe }}
+  </div>
+  {% set postTagList = tags | tagLinks %}
+  {% if postTagList.length %}
+  <ul class="post-tags">
+    {% for t in postTagList %}<li><a href="{{ t.url }}">#{{ t.name }}</a></li>{% endfor %}
+  </ul>
+  {% endif %}
+  <nav class="post-nav" aria-label="More posts">
+    {% if newer %}<a class="newer" href="{{ newer.url }}"><small>← Newer</small>{{ newer.data.title }}</a>{% endif %}
+    {% if older %}<a class="older" href="{{ older.url }}"><small>Older →</small>{{ older.data.title }}</a>{% endif %}
+  </nav>
+</article>
+{% endblock %}

@@ -1,0 +1,19 @@
+{#- The frame of every page. Pages extend it and fill the "main" block; they can set
+    pageTitle, metaDescription, ogType, image, published and noindex for the <head>.
+    Posts and pages get a back button in the header; the home page and 404 get search. -#}
+{%- set hasBackButton = kind == "post" or kind == "page" -%}
+{%- set hasSearch = blog.search and not hasBackButton -%}
+<!doctype html>
+<html lang="{{ blog.language }}">
+<head>
+{% include "partials/head.njk" %}
+</head>
+<body class="is-{{ kind }}">
+{% include "partials/header.njk" %}
+<main class="site-main">
+{% block main %}{% endblock %}
+</main>
+{% include "partials/footer.njk" %}
+{% if hasSearch %}{% include "partials/search.njk" %}{% endif %}
+</body>
+</html>

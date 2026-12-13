@@ -1,0 +1,8 @@
+<footer class="site-footer">
+  <p>© {{ blog.year }} {{ blog.author }} · <a href="/feed.xml">RSS</a></p>
+  <nav class="links" aria-label="Elsewhere">
+    {%- for link in blog.links | socialLinks %}
+    <a href="{{ link.url }}" rel="me" title="{{ link.label }}" aria-label="{{ link.label }}">{{ link.icon | safe }}</a>
+    {%- endfor %}
+  </nav>
+</footer>

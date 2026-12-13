@@ -1,0 +1,32 @@
+---
+# The home page: the intro, pinned posts, then all other posts grouped by year.
+permalink: /
+kind: home
+---
+{% extends "layouts/base.njk" %}
+
+{% block main %}
+<section class="intro">
+  {% if blog.avatar %}<img class="avatar" src="{{ blog.avatar | assetPath }}" alt="{{ blog.author }}">{% endif %}
+  <div>{% if blog.intro %}{{ blog.intro | markdown | safe }}{% else %}<p>{{ blog.description }}</p>{% endif %}</div>
+</section>
+
+{#- Shown by theme/js/search.js while the list is filtered. -#}
+<p class="filter-status" hidden><span class="filter-text"></span> <button class="filter-clear" type="button">Show all posts</button></p>
+
+{% set pinnedPosts = collections.posts | pinned %}
+{% if pinnedPosts.length %}
+<ul class="post-list pinned-list">
+  {% set showYear = true %}
+  {% for post in pinnedPosts %}{% include "partials/post-item.njk" %}{% endfor %}
+  {% set showYear = false %}
+</ul>
+{% endif %}
+
+{% for group in collections.posts | unpinned | byYear %}
+<h2 class="year">{{ group.year }}</h2>
+<ul class="post-list">
+  {% for post in group.posts %}{% include "partials/post-item.njk" %}{% endfor %}
+</ul>
+{% endfor %}
+{% endblock %}

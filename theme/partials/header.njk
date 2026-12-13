@@ -1,0 +1,20 @@
+<header class="site-header">
+  <a class="site-title" href="/">{{ blog.title }}</a>
+  <nav class="site-nav" aria-label="Menu">
+    {%- for item in collections.pages | navItems(blog.nav) %}
+    <a href="{{ item.url }}"{% if item.url == page.url %} aria-current="page"{% endif %}>{{ item.label }}</a>
+    {%- endfor %}
+  </nav>
+  {#- Posts and pages get a back button, shown only when the previous page was on this blog
+      (see head.njk and js/back.js). The home page and 404 get the magnifier in the same spot. -#}
+  {% if hasBackButton %}
+  <a class="header-button back-button" href="/" aria-label="Back">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>
+  </a>
+  {% elif hasSearch %}
+  <button class="header-button search-button" type="button" data-open-search aria-haspopup="dialog" aria-controls="search" aria-label="Search and filter posts">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <span class="search-badge" hidden></span>
+  </button>
+  {% endif %}
+</header>

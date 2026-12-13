@@ -1,0 +1,113 @@
+/* The text of a post, as written in Markdown. */
+.content > :first-child { margin-top: 0; }
+.content p, .content ul, .content ol, .content blockquote, .content pre, .content table { margin: 0 0 1.35rem; }
+.content h1, .content h2, .content h3, .content h4 { line-height: 1.25; margin: 2.5rem 0 0.75rem; }
+.content h1 { font-size: 1.85rem; }
+.content h2 { font-size: 1.5rem; }
+.content h3 { font-size: 1.25rem; }
+.content h4 { font-size: 1rem; font-family: var(--font-ui); text-transform: uppercase; letter-spacing: 0.06em; }
+.content li { margin-bottom: 0.3rem; }
+.content li > ul, .content li > ol { margin: 0.3rem 0 0; }
+.content blockquote {
+  margin-left: 0;
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--accent);
+  color: var(--muted);
+  font-style: italic;
+}
+.content img { display: block; margin: 2rem auto; border-radius: 6px; }
+/* A picture with a caption: ![A loaf](images/loaf.jpg "Caption") (lib/markdown.js numbers them) */
+.content figure { margin: 2rem 0; }
+.content figure img { margin: 0 auto; }
+.content figcaption {
+  margin-top: 0.6rem;
+  color: var(--muted);
+  font: 0.85rem/1.5 var(--font-ui);
+  text-align: center;
+  text-wrap: balance;
+}
+.figure-label { color: var(--text); font-weight: 600; }
+.content code {
+  padding: 0.1em 0.3em;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--rule) 60%, transparent);
+  font: 0.85em ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+.content pre {
+  overflow-x: auto;
+  padding: 1rem 1.25rem;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--rule) 45%, transparent);
+  line-height: 1.5;
+}
+.content pre code { padding: 0; background: none; }
+.content table { width: 100%; border-collapse: collapse; font: 0.95rem/1.5 var(--font-ui); }
+.content th, .content td { padding: 0.5rem 0.75rem 0.5rem 0; border-bottom: 1px solid var(--rule); text-align: left; }
+.content th { color: var(--muted); font-weight: 600; }
+.content hr { margin: 2.5rem 0; border: 0; text-align: center; }
+.content hr::after { content: "⁂"; color: var(--muted); }
+
+/* Footnotes: small raised numbers in the text, the notes themselves at the end */
+.content .footnote-ref a { text-decoration: none; font-family: var(--font-ui); font-size: 0.75em; }
+/* Jumping to a note, or back with ↩, puts the line a third of the way down the window
+   instead of at the very top, so you see the text around it. */
+.content .footnote-ref a, .content .footnote-item { scroll-margin-top: 33vh; }
+.content .footnotes-sep { margin: 3rem 0 1.25rem; border: 0; border-top: 1px solid var(--rule); width: 5rem; text-align: left; }
+.content .footnotes-sep::after { content: none; }
+.content .footnotes { color: var(--muted); font-size: 0.9rem; }
+.content .footnotes p { margin: 0; }
+.content .footnote-backref { text-decoration: none; }
+
+/* Sidenotes (theme/js/sidenotes.js): on wide screens the notes sit in the right margin, level
+   with their line, mirroring the Contents list on the left; the list at the end is hidden. */
+.sidenotes { display: none; }
+.baseline-mark { display: inline-block; width: 0; height: 0; }
+@media (width >= 78rem) {
+  .post.has-sidenotes .footnotes, .post.has-sidenotes .footnotes-sep { display: none; }
+  .post.has-sidenotes .sidenotes {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: calc(100% + 4rem);
+    width: 13rem;
+  }
+  .sidenote {
+    position: absolute;
+    left: 0;
+    right: 0;
+    padding-left: 0.9rem;
+    border-left: 1px solid var(--rule);
+    color: var(--muted);
+    font: 0.85rem/1.5 var(--font-text);
+    transition: color 0.2s, border-color 0.2s;
+  }
+  /* Long notes: the first six lines, fading out, until "More" opens them */
+  .sidenote.is-long:not(.is-open) .sidenote-body {
+    max-height: var(--sidenote-limit);
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+    mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  }
+  /* "More" sits in the faded last line of its own note, so it clearly belongs to it */
+  .sidenote.is-long:not(.is-open) .sidenote-more { position: relative; margin-top: -1.1rem; padding-right: 0.5rem; background: var(--background); }
+  .sidenote-more {
+    margin-top: 0.15rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--accent);
+    font: 600 0.75rem/1.5 var(--font-ui);
+    cursor: pointer;
+  }
+  .sidenote-more:hover { text-decoration: underline; }
+  .sidenote p { margin: 0 0 0.5em; }
+  .sidenote p:last-child { margin-bottom: 0; }
+  .sidenote-number { color: var(--accent); font: 600 0.8em/1 var(--font-ui); }
+  .sidenote.is-active, .sidenote.is-flashing { border-left-color: var(--accent); color: var(--text); }
+  .sidenote.is-flashing { animation: sidenote-flash 1.6s ease-out forwards; }
+  .content .footnote-ref a.is-active { text-decoration: underline; }
+}
+@keyframes sidenote-flash {
+  70% { border-left-color: var(--accent); color: var(--text); }
+  100% { border-left-color: var(--rule); color: var(--muted); }
+}

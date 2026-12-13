@@ -1,0 +1,8 @@
+# Drafts stay on your computer; only the folder's settings file is shared
+drafts/*
+!drafts/drafts.11tydata.js
+
+# Built files
+node_modules/
+_site/
+.DS_Store

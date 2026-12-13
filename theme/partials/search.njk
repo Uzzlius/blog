@@ -1,0 +1,40 @@
+{#- The search panel that slides down from the top: a search field, topics and years, all
+    combined. theme/js/search.js makes it work, using search.json (views/search.11ty.js). -#}
+{%- set yearGroups = collections.posts | byYear -%}
+<dialog id="search" class="search-dialog" aria-label="Search and filter posts" data-index="{{ '/search.json' | url }}" data-home="{{ '/' | url }}">
+  <div class="search-panel">
+    <form class="search-form" role="search">
+      <svg class="search-form-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input class="search-input" type="search" name="q" placeholder="Search posts…" aria-label="Search posts" autocomplete="off" spellcheck="false" autofocus>
+      <button class="header-button search-close" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </form>
+
+    {% if collections.tagList.length %}
+    <p class="filter-label" id="filter-topics">Topics</p>
+    {#- Two rows of topics show; "+ n more" opens the rest (search.js works out where to cut). -#}
+    <div class="filter-chips" id="filter-topic-list" role="group" aria-labelledby="filter-topics">
+      {%- for t in collections.tagList %}
+      <button class="filter-chip" type="button" data-kind="tag" data-value="{{ t.name }}" aria-pressed="false">#{{ t.name }} <span class="chip-count">{{ t.count }}</span></button>
+      {%- endfor %}
+      <button class="filter-more" type="button" aria-expanded="false" aria-controls="filter-topic-list" hidden>More</button>
+    </div>
+    {% endif %}
+
+    {#- Years only appear once the posts span more than one. -#}
+    {% if yearGroups.length > 1 %}
+    <p class="filter-label" id="filter-years">Year</p>
+    <div class="filter-chips" role="group" aria-labelledby="filter-years">
+      {%- for group in yearGroups %}
+      <button class="filter-chip" type="button" data-kind="year" data-value="{{ group.year }}" aria-pressed="false">{{ group.year }} <span class="chip-count">{{ group.posts.length }}</span></button>
+      {%- endfor %}
+    </div>
+    {% endif %}
+
+    <div class="search-foot">
+      <button class="search-clear" type="button">Clear</button>
+      <button class="search-apply" type="button">Show all posts</button>
+    </div>
+  </div>
+</dialog>

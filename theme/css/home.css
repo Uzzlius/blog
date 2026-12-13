@@ -1,0 +1,102 @@
+/* Home page: the intro and the list of posts. */
+/* The short intro reads like a magazine's opening line: larger text, a short accent line below */
+.intro {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+  margin: 0.75rem 0 2.75rem;
+  font-size: clamp(1.3rem, 4vw, 1.55rem);
+  line-height: 1.45;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+.intro > div::after {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 2px;
+  margin-top: 1.5rem;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.avatar { width: 4.5rem; height: 4.5rem; border-radius: 50%; flex: none; object-fit: cover; }
+.intro p { margin: 0 0 0.5rem; }
+.intro p:last-child { margin-bottom: 0; }
+.year {
+  margin: 2.5rem 0 0.5rem;
+  color: var(--muted);
+  font: 600 0.8rem/1 var(--font-ui);
+  letter-spacing: 0.1em;
+}
+.post-list { margin: 0; padding: 0; list-style: none; }
+.pinned-list { margin-bottom: 1rem; }
+.post-item {
+  position: relative;
+  padding: 1.1rem 0 1.2rem;
+  border-bottom: 1px solid var(--rule);
+}
+.post-item-head { display: flex; align-items: baseline; gap: 1rem; }
+.post-item-head time {
+  flex: none;
+  color: var(--muted);
+  font: 0.85rem/1 var(--font-ui);
+  font-variant-numeric: tabular-nums;
+}
+.post-item-title {
+  flex: 1;
+  color: var(--text);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+}
+/* The whole entry is clickable, not only the title */
+.post-item-title::after { content: ""; position: absolute; inset: 0; }
+.post-item:hover .post-item-title { color: var(--accent); }
+.post-teaser {
+  margin: 0.35rem 0 0;
+  color: color-mix(in srgb, var(--text) 72%, var(--background));
+  font-size: 1rem;
+  line-height: 1.6;
+  /* At most three lines at any screen width; longer previews end in "…" */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+/* "1 min read · #meta #notes" */
+.post-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0;
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font: 0.8rem/1.4 var(--font-ui);
+  font-variant-numeric: tabular-nums;
+}
+.post-item-meta > * + *::before { content: "·"; margin: 0 0.5em; }
+/* Tags sit above the clickable area, so they lead to their own topic */
+.post-item-tags { display: contents; }
+.post-item-tags li { list-style: none; }
+.post-item-tags li + li { margin-left: 0.7rem; }
+.post-item-tags a { position: relative; z-index: 1; color: var(--muted); text-decoration: none; }
+.post-item-tags a:hover { color: var(--accent); text-decoration: underline; }
+.pin {
+  width: 1em;
+  height: 1em;
+  margin-right: 0.4em;
+  color: var(--accent);
+  vertical-align: -0.12em;
+  transform: rotate(35deg);
+}
+
+@media (max-width: 34rem) {
+  .intro { flex-direction: column; margin-top: 0; }
+  /* Easier-to-read previews, dates and tags on phones */
+  .post-item-meta, .post-item-head time { font-size: 0.9rem; }
+  .post-teaser { color: color-mix(in srgb, var(--text) 85%, var(--background)); }
+  .post-item-tags li + li { margin-left: 0.9rem; }
+  .post-item-tags a { display: inline-block; padding: 0.15rem 0; }
+}

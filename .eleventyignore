@@ -1,0 +1,7 @@
+# Markdown files in the top folder (like a readme) are notes, not pages
+*.md
+.github/
+
+# Built files (Eleventy reads only this file, not .gitignore; see eleventy.config.js)
+_site/
+node_modules/
