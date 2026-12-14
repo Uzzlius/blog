@@ -1,7 +1,7 @@
 {#- The search panel that slides down from the top: a search field, topics and years, all
     combined. theme/js/search.js makes it work, using search.json (views/search.11ty.js). -#}
 {%- set yearGroups = collections.posts | byYear -%}
-<dialog id="search" class="search-dialog" aria-label="Search and filter posts" data-index="{{ '/search.json' | url }}" data-home="{{ '/' | url }}">
+<dialog id="search" class="search-dialog" aria-label="Search and filter posts" data-index="{{ '/search.json' | url }}?v={{ blog.built }}" data-home="{{ '/' | url }}">
   <div class="search-panel">
     <form class="search-form" role="search">
       <svg class="search-form-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>

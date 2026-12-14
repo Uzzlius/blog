@@ -15,7 +15,8 @@ const { url: siteUrl, pathPrefix } = siteAddress();
 
 export default function (eleventyConfig) {
   // Settings from blog.json, plus the blog's full address. Re-read on every build.
-  eleventyConfig.addGlobalData('blog', () => ({ ...readConfig(), url: siteUrl, year: String(new Date().getFullYear()) }));
+  // "built" marks each build, so browsers fetch a fresh search.json after every publish.
+  eleventyConfig.addGlobalData('blog', () => ({ ...readConfig(), url: siteUrl, year: String(new Date().getFullYear()), built: String(Date.now()) }));
 
   // Drafts show up in the preview, but are never published: posts in the drafts/ folder (kept out
   // of git, see .gitignore) and posts with "draft: true". Eleventy reads .eleventyignore only, so
